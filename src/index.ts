@@ -12,7 +12,7 @@ app.get("/health", (_req, res) => {
 app.put("/profile", requireLogin, async (req, res) => {
   const { name, bio } = req.body;
 
-  updateUser(req.user.id, { name, bio });
+  await updateUser(req.user.id, { name, bio });
 
   res.json({ message: "Profile saved" });
 });
